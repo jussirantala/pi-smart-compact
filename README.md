@@ -9,10 +9,10 @@ It does not summarise history itself. It calls `ctx.compact()`, so whatever hand
 ## Install
 
 ```bash
-pi install git:github.com/<you>/pi-smart-compact
+pi install git:github.com/jussirantala/pi-smart-compact
 ```
 
-One session only: `pi -e git:github.com/<you>/pi-smart-compact`. From a local clone: `pi install ./pi-smart-compact`.
+One session only: `pi -e git:github.com/jussirantala/pi-smart-compact`. From a local clone: `pi install ./pi-smart-compact`.
 
 ## How it decides
 
