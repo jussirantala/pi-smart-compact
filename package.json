@@ -2,11 +2,15 @@
   "name": "pi-smart-compact",
   "version": "1.0.0",
   "description": "Pi extension that compacts the session context at the end of a chapter of work, not only when the window is full",
-  "keywords": ["pi-package"],
+  "keywords": [
+    "pi-package"
+  ],
   "license": "MIT",
   "type": "module",
   "pi": {
-    "extensions": ["./extensions/smart-compact.js"]
+    "extensions": [
+      "./extensions/smart-compact.js"
+    ]
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
@@ -14,5 +18,8 @@
   },
   "scripts": {
     "test": "node --test test/smart-compact.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.3"
   }
 }

@@ -16,7 +16,7 @@ One session only: `pi -e git:github.com/jussirantala/pi-smart-compact`. From a l
 
 ## How it decides
 
-1. Every user prompt counts as a turn. The chapter starts at the first prompt after the last compaction.
+1. Every prompt you type counts as a turn (prompts sent by extensions, such as scheduled ones, do not). The chapter starts at the first prompt after the last compaction of any kind, including a manual `/compact`.
 2. When a turn settles (10 s of quiet), the extension checks the gates **before any model call**: context usage, turns since the last compaction, and cooldown. If one fails, nothing runs and nothing is shown.
 3. Otherwise the model gets the chapter transcript and ends its reply with `END_OF_CHAPTER: yes|no`.
 4. `no` (or an unreadable reply): nothing is shown. The chapter keeps growing and the next check covers all of it.
@@ -53,6 +53,7 @@ Small models judge "chapter end" loosely. The context, turn and cooldown gates e
 
 ## Known limits
 
+- Runs only in the interactive TUI, not in print or RPC mode. Needs Node 20.3 or newer.
 - A chapter longer than 24,000 characters is clipped before it is summarised: the first 2,000 and last 22,000 characters are kept.
 - `ctx.compact()` aborts a running agent, hence the idle check. A scheduled or subagent prompt that arrives *during* a compaction can be dropped by pi, because pi rejects prompts while compacting.
 - A failed compaction still uses up the cooldown.

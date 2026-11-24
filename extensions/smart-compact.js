@@ -40,6 +40,8 @@ export default function (pi) {
     let lastCompactAt = 0;
     let turnsSinceCompact = 0;
     let warnedNoModel = false;
+    // Source of the prompt that is about to start a run; extension-sent prompts (scheduler, subagent notices) are not user turns.
+    let promptSource;
 
     function cancel() {
         clearTimeout(timer);
@@ -135,10 +137,13 @@ export default function (pi) {
     });
     // Only the user's own new prompt cancels a pending check; subagent notices and scheduled prompts (source "extension") do not.
     pi.on("input", (event) => {
+        promptSource = event.source;
         if (event.source !== "extension") cancel();
     });
     pi.on("before_agent_start", (event, ctx) => {
-        if (event.messageType !== "user") return;
+        const fromExtension = promptSource === "extension";
+        promptSource = undefined;
+        if (event.messageType !== "user" || fromExtension) return;
         turnsSinceCompact++;
         // The user message is appended after this handler runs, so its entry index is the current branch length.
         if (startIndex === undefined) startIndex = ctx.sessionManager.getBranch().length;
@@ -148,6 +153,12 @@ export default function (pi) {
         if (event.aborted || ctx.mode !== "tui" || startIndex === undefined || controller) return;
         clearTimeout(timer);
         timer = setTimeout(() => void summarize(ctx).catch(() => { }), QUIET_MS);
+    });
+    // Any compaction (manual, pi automatic, or ours) ends the chapter: history before it is already summarized.
+    pi.on("session_compact", () => {
+        startIndex = undefined;
+        turnsSinceCompact = 0;
+        lastCompactAt = Date.now();
     });
     for (const name of ["session_shutdown", "session_tree"]) {
         pi.on(name, () => {
