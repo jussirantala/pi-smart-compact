@@ -63,3 +63,12 @@ Small models judge "chapter end" loosely. The context, turn and cooldown gates e
 ```bash
 npm test
 ```
+
+## License
+
+PolyForm Noncommercial 1.0.0: you may use, change and share this for any
+noncommercial purpose - your own phone, research, teaching, a club or a charity.
+You may not sell it, put it to commercial use, or sublicense it. Code taken
+from elsewhere keeps its own license.
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
